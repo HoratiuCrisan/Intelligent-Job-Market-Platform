@@ -1,0 +1,8 @@
+pytest
+ruff
+httpx
+sqlalchemy
+psycopg[binary]
+pydantic
+pydantic-settings
+beautifulsoup4
