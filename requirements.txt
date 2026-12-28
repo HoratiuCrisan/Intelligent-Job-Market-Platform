@@ -1,8 +1,12 @@
-pytest
-ruff
+# Application
 httpx
 sqlalchemy
 psycopg[binary]
 pydantic
 pydantic-settings
+python-dotenv
 beautifulsoup4
+
+# Development
+pytest
+ruff
