@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, UniqueConstraint, func
+from sqlalchemy import DateTime, ForeignKey, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -20,6 +20,18 @@ class RawJob(Base):
     fetched_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+class Job(Base):
+    __tablename__ = "jobs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    raw_job_id: Mapped[int] = mapped_column(ForeignKey("raw_jobs.id"), unique=True)
+    title: Mapped[str]
+    company: Mapped[str]
+    location: Mapped[str | None]
+    description: Mapped[str]
+    url: Mapped[str]
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 if __name__ == "__main__":
     Base.metadata.create_all(engine)
