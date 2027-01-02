@@ -18,11 +18,17 @@ IGNORE = {
     "software engineering", "software development", "programming",
     "programming languages", "design", "english",
 }
-KEEP_WHOLE = {"ci/cd"}
 
 def normalize(skill: str) -> set[str]:
+    # Protect "ci/cd" so the split below doesn't break it apart
     parts = re.split(r"[,/]", skill.replace("ci/cd", "cicd"))
-    names = {SYNONYMS.get(p.strip(), p.strip()) for p in parts}
+    names = set()
+    for part in parts:
+        name = part.strip()
+        if "cicd" in name or name in {"ci", "cd"}:
+            name = "ci/cd"
+        names.add(SYNONYMS.get(name, name))
+    return {n for n in names if n and n not in IGNORE}
 
     return {n for n in names if n and n not in IGNORE}
 
