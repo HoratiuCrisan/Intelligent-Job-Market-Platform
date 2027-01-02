@@ -6,6 +6,10 @@ pydantic
 pydantic-settings
 python-dotenv
 beautifulsoup4
+transformers
+torch
+fastapi
+uvicorn
 
 # Development
 pytest

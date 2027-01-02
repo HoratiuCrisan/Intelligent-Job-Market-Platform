@@ -33,6 +33,18 @@ class Job(Base):
     url: Mapped[str]
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+class JobSkill(Base):
+    __tablename__ = "job_skills"
+
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), primary_key=True)
+    skill: Mapped[str] = mapped_column(primary_key=True)
+
+class CleanSkill(Base):
+    __tablename__ = "job_skills_clean"
+
+    job_id: Mapped[int] = mapped_column(ForeignKey("jobs.id"), primary_key=True)
+    skill: Mapped[str] = mapped_column(primary_key=True)
+
 if __name__ == "__main__":
     Base.metadata.create_all(engine)
     print("Raw jobs table created")
